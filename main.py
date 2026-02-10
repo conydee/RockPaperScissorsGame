@@ -82,7 +82,8 @@ class RockPaperScissorsGame(tk.Tk):
 
         self.reset = tk.Button(self,
                                text="Reset Scores",
-                               width=15)
+                               width=15,
+                               command=self.reset_game)
         self.reset.pack(pady=15)
 
     # commands
@@ -159,6 +160,13 @@ class RockPaperScissorsGame(tk.Tk):
         self.score_label2.config(
             text=f"Computer: {self.computer_score}"
         )
+    def reset_game(self):
+        self.player_score = 0
+        self.computer_score = 0
+        self.player_choice_label.config(text="Your choice: ")
+        self.computer_choice_label.config(text="Computer choice: ")
+        self.result_label.config(text="")
+        self.update_score()
 
 
 
