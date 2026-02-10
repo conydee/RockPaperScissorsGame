@@ -61,25 +61,107 @@ class RockPaperScissorsGame(tk.Tk):
         button_frame.pack(pady=10)
 
         self.rock = tk.Button(button_frame,
-                  text="Rock",
-                  width=10,
+                    text="Rock",
+                    width=10,
+                    command=self.rock
+
                   )
         self.rock.grid(row=0, column=0, padx=5)
 
         self.paper = tk.Button(button_frame,
                                text="Paper",
-                               width=10)
+                               width=10,
+                               command=self.paper)
         self.paper.grid(row=0, column=1, padx=5)
 
         self.scissors = tk.Button(button_frame,
                                   text="Scissors",
-                                  width=10)
+                                  width=10,
+                                  command=self.scissors)
         self.scissors.grid(row=0, column=2, padx=5)
 
         self.reset = tk.Button(self,
                                text="Reset Scores",
                                width=15)
         self.reset.pack(pady=15)
+
+    # commands
+
+    def rock(self):
+        computer_choice = random.choice(["Rock", "Paper", "Scissors"])
+
+        self.player_choice_label.config(
+            text=f"Your choice: Rock"
+        )
+        self.computer_choice_label.config(
+            text=f"Computer choice: {computer_choice}"
+        )
+
+        if "Rock" == computer_choice:
+            result = "It's a Tie!"
+        elif computer_choice == "Scissors":
+            result = "You Win!"
+            self.player_score += 1
+        else:
+            result = "Computer Wins!"
+            self.computer_score += 1
+
+        self.result_label.config(text=result)
+        self.update_score()
+
+    def paper(self):
+        computer_choice = random.choice(["Rock", "Paper", "Scissors"])
+
+        self.player_choice_label.config(
+            text=f"Your choice: Paper"
+        )
+        self.computer_choice_label.config(
+            text=f"Computer choice: {computer_choice}"
+        )
+
+        if "Paper" == computer_choice:
+            result = "It's a Tie!"
+        elif computer_choice == "Rock":
+            result = "You Win!"
+            self.player_score += 1
+        else:
+            result = "Computer Wins!"
+            self.computer_score += 1
+
+        self.result_label.config(text=result)
+        self.update_score()
+
+    def scissors(self):
+        computer_choice = random.choice(["Rock", "Paper", "Scissors"])
+
+        self.player_choice_label.config(
+            text=f"Your choice: Scissors"
+        )
+        self.computer_choice_label.config(
+            text=f"Computer choice: {computer_choice}"
+        )
+        if "Scissors" == computer_choice:
+            result = "It's a Tie!"
+        elif computer_choice == "Paper":
+            result = "You Win!"
+            self.player_score += 1
+        else:
+            result = "Computer Wins!"
+            self.computer_score += 1
+
+        self.result_label.config(text=result)
+        self.update_score()
+
+    def update_score(self):
+        self.score_label1.config(
+            text=f"Player: {self.player_score}"
+        )
+        self.score_label2.config(
+            text=f"Computer: {self.computer_score}"
+        )
+
+
+
 
 
 
