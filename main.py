@@ -6,7 +6,7 @@ class RockPaperScissorsGame(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Rock Paper Scissors")
-        self.geometry("700x550")
+        self.geometry("700x350")
         self.player_score = 0
         self.computer_score = 0
 
@@ -30,11 +30,6 @@ class RockPaperScissorsGame(tk.Tk):
                                      font=("Arial", 12))
 
         self.score_label2.grid(row=0, column=2, sticky="w", padx=60)
-
-
-
-
-
 
         self.player_choice_label = tk.Label(
                                             self,
@@ -63,7 +58,8 @@ class RockPaperScissorsGame(tk.Tk):
         self.rock = tk.Button(button_frame,
                     text="Rock",
                     width=10,
-                    command=self.rock
+                    command=self.rock,
+                    bg="light green"
 
                   )
         self.rock.grid(row=0, column=0, padx=5)
@@ -71,19 +67,22 @@ class RockPaperScissorsGame(tk.Tk):
         self.paper = tk.Button(button_frame,
                                text="Paper",
                                width=10,
-                               command=self.paper)
+                               command=self.paper,
+                               bg="light green")
         self.paper.grid(row=0, column=1, padx=5)
 
         self.scissors = tk.Button(button_frame,
                                   text="Scissors",
                                   width=10,
-                                  command=self.scissors)
+                                  command=self.scissors,
+                                  bg="light green")
         self.scissors.grid(row=0, column=2, padx=5)
 
         self.reset = tk.Button(self,
                                text="Reset Scores",
                                width=15,
-                               command=self.reset_game)
+                               command=self.reset_game,
+                               bg="light green")
         self.reset.pack(pady=15)
 
     # commands
